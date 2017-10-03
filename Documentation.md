@@ -4,39 +4,40 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 ![entidad](https://github.com/rploaiza/APAW-ECP2-RoberthLoaiza/blob/master/docs/ECP-departament-employee.png)
 
 ## API Rest
-### Crear un nuevo departamento `POST /department`
-> Ejemplo: POST /department {Database}
+### Crear un nuevo departamento `POST /department {title:center}`
+> Ejemplo: POST /department {"Database":"Datos"}
 
-| Entrada | Respuesta | Respuesta sin departamento | 
+| Parametros| Respuesta | Respuesta sin departamento | 
 | :------- | :------: | -----: |
-|`departmentTitle` Titulo del departamento|`CREATED (201)`|`BAD_REQUEST(400) {"error"="..."}`|
+|**departmentTitle** Titulo del departamento. **departmentCenter** Centro al que pertenece.|`CREATED (201)`|`BAD_REQUEST(400) {"error":"ThemeFieldInvalidException"}`|
 ### Leer un departamento `GET /department/{id}`
-> Ejemplo: GET /department/1L
+> Ejemplo: GET /department/1
 
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
-|`--`|`OK (200) {"id"=1L, "title"="Database"}`|`BAD_REQUEST(400) {"error"="..."}`|
+|`--`|`OK (200) {"id"=1, "title"="Database", "center":"Datos"}`|`BAD_REQUEST(400) {"error":"ThemeIdNotFoundException"}{"error":"RequestInvalidException"}`|
+
 ### Lista de empleados de un departamento `GET /department/{id}/employees`
-> Ejemplo: GET /department/1L/employees
+> Ejemplo: GET /department/1/employees
 
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
-|`--`|`OK (200) {{"id"=1L, "title"="Database"},[1L,2L,3L]`|`BAD_REQUEST(400) {"error"="..."}`|
-### Crear un nuevo empleado`POST /employees`
-> Ejemplo: POST /employees {Loaiza}
+|`--`|`OK (200) {{"id"=1, "title"="Database"},[1,2,3]`|`BAD_REQUEST(400) {"error":"ThemeIdNotFoundException"}{"error":"RequestInvalidException"}`|
+### Crear un nuevo empleado`POST /employees {surname:active}`
+> Ejemplo: POST /employees {"Loaiza":true}
 
 | Entrada | Respuesta | Respuesta sin empleado | 
 | :------- | :------: | -----: |
-|`employeesSurname` Apellido del empleado|`CREATED (201)`|`BAD_REQUEST(400) {"error"="..."}`|
+|**employeesSurname** Apellido del empleado **employeeActive** Estado del empleado|`CREATED (201)`|`BAD_REQUEST(400) {"error":"ThemeFieldInvalidException"}`|
 ### Leer un empleado `GET /employees/{id}`
-> Ejemplo: GET /employees/1L
+> Ejemplo: GET /employees/1
 
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
-|`--`|`OK (200) {"id"=1L, "surname"="Loaiza"}`|`BAD_REQUEST(400) {"error"="..."}`|
+|`--`|`OK (200) {"id"=1L, "surname"="Loaiza", "active"=true}`|`BAD_REQUEST(400) {"error":"ThemeIdNotFoundException"}{"error":"RequestInvalidException"}`|
 ### Eliminar un empleado `DELETE /employees/{id}`
-> Ejemplo: DELETE /employees/1L
+> Ejemplo: DELETE /employees/1
 
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
-|`--`|`OK (204) {}`|`BAD_REQUEST(400) {"error"="..."}`|
+|`--`|`OK (204) {}`|`BAD_REQUEST(400) {"error":"ThemeIdNotFoundException"}{"error":"RequestInvalidException"}`|
