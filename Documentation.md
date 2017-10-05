@@ -4,7 +4,7 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 ![entidad](https://github.com/rploaiza/APAW-ECP2-RoberthLoaiza/blob/master/docs/ECP-departament-employee.png)
 
 ## API Rest
-### Crear un nuevo departamento `POST /department {title:center}`
+### Crear un nuevo departamento `POST /department`
 > Ejemplo: POST /department {"Database":"Datos"}
 
 | Parametros| Respuesta | Respuesta sin departamento | 
@@ -23,7 +23,7 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
 |`--`|`OK (200) {{"id"=1, "title"="Database"},[1,2,3]`|`BAD_REQUEST(400) {"error":"DepartmentIdNotFoundException"}{"error":"RequestInvalidException"}`|
-### Crear un nuevo empleado`POST /employees {surname:active}`
+### Crear un nuevo empleado`POST /employees`
 > Ejemplo: POST /employees {"Loaiza":true}
 
 | Entrada | Respuesta | Respuesta sin empleado | 
