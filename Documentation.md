@@ -9,7 +9,7 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 
 | Parametros| Respuesta | Respuesta sin departamento | 
 | :------- | :------: | -----: |
-|**departmentTitle** Titulo del departamento. **departmentCenter** Centro al que pertenece.|`CREATED (201)`|`BAD_REQUEST(400) {"error":"DepartmentFieldInvalidException"}`|
+|**departmentTitle** Titulo del departamento. **departmentCenter** Centro al que pertenece.|`CREATED (201)`|`BAD_REQUEST(400) {"error":"DepartmentFieldInvalidException"}{"error":"RequestInvalidException"}`|
 ### Leer un departamento `GET /department/{id}`
 > Ejemplo: GET /department/1
 
@@ -17,18 +17,18 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 | :------- | :------: | -----: |
 |`--`|`OK (200) {"id"=1, "title"="Database", "center":"Datos"}`|`BAD_REQUEST(400) {"error":"DepartmentIdNotFoundException"}{"error":"RequestInvalidException"}`|
 
-### Lista de empleados de un departamento `GET /department/{id}/employees`
-> Ejemplo: GET /department/1/employees
+### Actualizar el centro y titulo del departamento `PATCH/department/{id}`
+> Ejemplo: PATCH/department/1 {"TICs":"Datos"}
 
-| Parametros| Respuesta | Respuesta sino existe o no es entero | 
+| Entrada | Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
-|`--`|`OK (200) {{"id"=1, "title"="Database"},[1,2,3]`|`BAD_REQUEST(400) {"error":"DepartmentIdNotFoundException"}{"error":"RequestInvalidException"}`|
+|**departmentTitle** Titulo del departamento. **departmentCenter** Centro al que pertenece.|`OK (201)`|`BAD_REQUEST(400) {"error":"DepartmentIdNotFoundException"}{"error":"RequestInvalidException"}{"error":"DepartmentFieldInvalidException"}`|
 ### Crear un nuevo empleado`POST /employees`
 > Ejemplo: POST /employees {"Loaiza":true}
 
 | Entrada | Respuesta | Respuesta sin empleado | 
 | :------- | :------: | -----: |
-|**employeesSurname** Apellido del empleado **employeeActive** Estado del empleado|`CREATED (201)`|`BAD_REQUEST(400) {"error":"EmployeeFieldInvalidException"}`|
+|**employeesSurname** Apellido del empleado **employeeActive** Estado del empleado|`CREATED (201)`|`BAD_REQUEST(400) {"error":"EmployeeFieldInvalidException"}{"error":"RequestInvalidException"}`|
 ### Leer un empleado `GET /employees/{id}`
 > Ejemplo: GET /employees/1
 
@@ -41,3 +41,9 @@ Gestión de los `empleados` en los `departamentos`, en el diagrama de clase se m
 | Parametros| Respuesta | Respuesta sino existe o no es entero | 
 | :------- | :------: | -----: |
 |`--`|`OK (204) {}`|`BAD_REQUEST(400) {"error":"EmployeeIdNotFoundException"}{"error":"RequestInvalidException"}`|
+### Actualizar el estado activo del empleado `PATCH/employees/{id}`
+> Ejemplo: PATCH/employees/1 {"true"}
+
+| Entrada | Respuesta | Respuesta sino existe o no es entero | 
+| :------- | :------: | -----: |
+|**employeesActive** Estado del empleado.|`OK (201)`|`BAD_REQUEST(400) {"error":"EmployeeIdNotFoundException"}{"error":"EmployeeFieldInvalidException"}{"error":"RequestInvalidException"}`|
